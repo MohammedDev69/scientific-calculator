@@ -2,6 +2,8 @@
 
 آلة حاسبة علمية احترافية تعمل بالكامل داخل المتصفح، مكتوبة بـ **HTML و CSS و JavaScript خالص** دون أي مكتبة أو إطار عمل أو خدمة خارجية.
 
+**[🔗 تجربة مباشرة](https://mohammeddev69.github.io/scientific-calculator/)**
+
 > لا `eval`، لا `new Function`، لا CDN، لا خطوة بناء، لا `npm install` — افتح `index.html` فقط.
 
 ---
