@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" id="theme-color" content="#070810" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="آلة حاسبة علمية احترافية مكتوبة بـ HTML و CSS و JavaScript خالص، بدون أي مكتبات خارجية." />
+  <title>Calc Pro — آلة حاسبة علمية</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1115'/%3E%3Ctext x='16' y='23' font-size='18' font-family='monospace' fill='%23ff9f45' text-anchor='middle'%3E%3D%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ======================= الشريط العلوي ======================= -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">
+          <span>=</span>
+        </div>
+        <div class="brand__text">
+          <h1>Calc Pro</h1>
+          <p>آلة حاسبة علمية · بدون مكتبات</p>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button type="button" class="icon-btn" id="history-btn" title="السجل" aria-label="إظهار السجل">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" /><path d="M3 4v4.5h4.5" /><path d="M12 8.4v4l2.9 1.7" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="help-btn" title="المساعدة و اختصارات لوحة المفاتيح" aria-label="المساعدة">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-1 .8-1 1.5v.3" /><path d="M12 17h.01" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="theme-btn" title="تبديل المظهر" aria-label="تبديل المظهر">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- ======================= الآلة الحاسبة ======================= -->
+      <section class="calculator" aria-label="الآلة الحاسبة">
+        <!-- ---------- الشاشة ---------- -->
+        <div class="display">
+          <div class="display__bar">
+            <span class="chip chip--memory" id="memory-chip" hidden title="الذاكرة مملوءة">M</span>
+            <button type="button" class="chip chip--button" id="angle-chip" data-action="angle" title="وحدة قياس الزوايا">
+              <span id="angle-label">DEG</span>
+            </button>
+            <span class="display__spacer"></span>
+            <button type="button" class="chip chip--button" id="sci-chip" aria-pressed="true" title="الأدوات العلمية">fx</button>
+            <button type="button" class="chip chip--button" id="second-chip" aria-pressed="false" title="الوظائف العكسية">2nd</button>
+            <button type="button" class="chip chip--button chip--icon" id="copy-btn" title="نسخ الناتج" aria-label="نسخ الناتج">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="display__history" id="history-line" dir="ltr"></div>
+
+          <div class="display__input">
+            <input
+              id="expression"
+              dir="ltr"
+              type="text"
+              inputmode="text"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-label="التعبير الرياضي"
+              placeholder="0"
+            />
+          </div>
+
+          <div class="display__preview" id="preview" dir="ltr" aria-live="polite"></div>
+        </div>
+
+        <!-- ---------- لوحة المفاتيح ---------- -->
+        <div class="pads" dir="ltr">
+          <!-- الأدوات العلمية -->
+          <div class="pad pad--sci" id="sci-pad" aria-label="الأدوات العلمية">
+            <button type="button" class="key key--fn" data-insert="sin(" data-alt-insert="asin(" data-alt-text="sin⁻¹" data-keys="s">sin</button>
+            <button type="button" class="key key--fn" data-insert="cos(" data-alt-insert="acos(" data-alt-text="cos⁻¹" data-keys="c">cos</button>
+            <button type="button" class="key key--fn" data-insert="tan(" data-alt-insert="atan(" data-alt-text="tan⁻¹" data-keys="t">tan</button>
+            <button type="button" class="key key--fn" data-insert="ln(" data-alt-insert="exp(" data-alt-text="eˣ" data-keys="l">ln</button>
+            <button type="button" class="key key--fn" data-insert="log(" data-alt-insert="10^(" data-alt-text="10ˣ" data-keys="g">log</button>
+
+            <button type="button" class="key key--fn" data-insert="²">x²</button>
+            <button type="button" class="key key--fn" data-insert="³">x³</button>
+            <button type="button" class="key key--fn" data-insert="^">xʸ</button>
+            <button type="button" class="key key--fn" data-insert="√">√</button>
+            <button type="button" class="key key--fn" data-insert="∛">∛</button>
+
+            <button type="button" class="key key--fn" data-action="reciprocal">1/x</button>
+            <button type="button" class="key key--fn" data-insert="abs(">|x|</button>
+            <button type="button" class="key key--fn" data-insert="!" data-alt-insert="gamma(" data-alt-text="Γ(x)">n!</button>
+            <button type="button" class="key key--fn" data-insert="mod(">mod</button>
+            <button type="button" class="key key--fn" data-insert="×10^(" title="أس عشري">EXP</button>
+
+            <button type="button" class="key key--fn" data-insert="(" data-keys="(">(</button>
+            <button type="button" class="key key--fn" data-insert=")" data-keys=")">)</button>
+            <button type="button" class="key key--fn" data-insert="π">π</button>
+            <button type="button" class="key key--fn" data-insert="e">e</button>
+            <button type="button" class="key key--fn" data-action="ans" title="الناتج السابق">ANS</button>
+
+            <button type="button" class="key key--mem" data-action="mem-clear" title="مسح الذاكرة">MC</button>
+            <button type="button" class="key key--mem" data-action="mem-recall" title="استرجاع الذاكرة">MR</button>
+            <button type="button" class="key key--mem" data-action="mem-add" title="إضافة إلى الذاكرة">M+</button>
+            <button type="button" class="key key--mem" data-action="mem-sub" title="طرح من الذاكرة">M−</button>
+            <button type="button" class="key key--mem" data-action="mem-store" title="حفظ في الذاكرة">MS</button>
+          </div>
+
+          <!-- لوحة الأرقام -->
+          <div class="pad pad--main" aria-label="الأرقام والعمليات">
+            <button type="button" class="key key--danger" data-action="clear" data-keys="Delete">AC</button>
+            <button type="button" class="key key--fn key--icon" data-action="backspace" data-keys="Backspace" aria-label="حذف">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 5.5H9.2a1 1 0 0 0-.78.37L3 12l5.42 6.13a1 1 0 0 0 .78.37H20a1 1 0 0 0 1-1v-11a1 1 0 0 0-1-1Z" />
+                <path d="M16.5 9.5 12 14M12 9.5l4.5 4.5" />
+              </svg>
+            </button>
+            <button type="button" class="key key--fn" data-insert="%" data-keys="%">%</button>
+            <button type="button" class="key key--op" data-insert="÷" data-keys="/">÷</button>
+
+            <button type="button" class="key" data-insert="7" data-keys="7">7</button>
+            <button type="button" class="key" data-insert="8" data-keys="8">8</button>
+            <button type="button" class="key" data-insert="9" data-keys="9">9</button>
+            <button type="button" class="key key--op" data-insert="×" data-keys="*">×</button>
+
+            <button type="button" class="key" data-insert="4" data-keys="4">4</button>
+            <button type="button" class="key" data-insert="5" data-keys="5">5</button>
+            <button type="button" class="key" data-insert="6" data-keys="6">6</button>
+            <button type="button" class="key key--op" data-insert="−" data-keys="-">−</button>
+
+            <button type="button" class="key" data-insert="1" data-keys="1">1</button>
+            <button type="button" class="key" data-insert="2" data-keys="2">2</button>
+            <button type="button" class="key" data-insert="3" data-keys="3">3</button>
+            <button type="button" class="key key--op" data-insert="+" data-keys="+">+</button>
+
+            <button type="button" class="key" data-action="sign" title="تغيير الإشارة">±</button>
+            <button type="button" class="key" data-insert="0" data-keys="0">0</button>
+            <button type="button" class="key" data-insert="." data-keys=".">.</button>
+            <button type="button" class="key key--equals" data-action="equals" data-keys="Enter">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= لوحة السجل ======================= -->
+      <aside class="history" id="history-panel" aria-label="سجل العمليات">
+        <div class="history__head">
+          <h2>السجل</h2>
+          <div class="history__actions">
+            <button type="button" class="chip chip--button" id="history-clear">مسح</button>
+            <button type="button" class="icon-btn icon-btn--sm" id="history-close" aria-label="إغلاق السجل">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <ul class="history__list" id="history-list"></ul>
+        <p class="history__empty" id="history-empty">لا توجد عمليات بعد.<br />ابدأ الحساب وستظهر نتائجك هنا.</p>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Enter = حساب · Esc = مسح · يعمل بالكامل دون اتصال</span>
+    </footer>
+  </div>
+
+  <!-- ======================= نافذة المساعدة ======================= -->
+  <div class="modal" id="help-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal__head">
+        <h2 id="help-title">المساعدة</h2>
+        <button type="button" class="icon-btn icon-btn--sm" data-close-modal aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <h3>اختصارات لوحة المفاتيح</h3>
+        <ul class="shortcuts">
+          <li><kbd>0</kbd>–<kbd>9</kbd> <kbd>.</kbd><span>إدخال الأرقام</span></li>
+          <li><kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>^</kbd> <kbd>%</kbd> <kbd>(</kbd> <kbd>)</kbd><span>العمليات</span></li>
+          <li><kbd>Enter</kbd> <kbd>=</kbd><span>حساب الناتج</span></li>
+          <li><kbd>Backspace</kbd><span>حذف حرف</span></li>
+          <li><kbd>Delete</kbd><span>مسح الكل</span></li>
+          <li><kbd>Esc</kbd><span>مسح / إغلاق</span></li>
+        </ul>
+
+        <h3>الدوال المدعومة</h3>
+        <p class="modal__text">
+          مثلثية: <code>sin</code> <code>cos</code> <code>tan</code> <code>asin</code> <code>acos</code> <code>atan</code>
+          <code>sinh</code> <code>cosh</code> <code>tanh</code> <code>asinh</code> <code>acosh</code> <code>atanh</code><br />
+          لوغاريتمية: <code>ln</code> <code>log</code> <code>log2</code> <code>log10</code> <code>exp</code><br />
+          عامة: <code>sqrt</code> <code>cbrt</code> <code>abs</code> <code>round</code> <code>floor</code> <code>ceil</code> <code>sign</code>
+          <code>mod</code> <code>min</code> <code>max</code> <code>hypot</code> <code>gcd</code> <code>lcm</code> <code>pow</code>
+          <code>fact</code> <code>gamma</code> <code>ncr</code> <code>npr</code> <code>root</code><br />
+          ثوابت: <code>π</code> <code>e</code> <code>tau</code> <code>phi</code>
+        </p>
+
+        <h3>ملاحظات</h3>
+        <ul class="notes">
+          <li>الضرب الضمني مدعوم: <code>2π</code> و <code>3(4+1)</code> و <code>2sin(30)</code>.</li>
+          <li>النسبة المئوية ذكية: <code>200+10%</code> = <code>220</code>، بينما <code>200×10%</code> = <code>20</code>.</li>
+          <li>زر <b>DEG</b> يبدّل بين الدرجات <b>DEG</b> والراديان <b>RAD</b> والغراد <b>GRAD</b>.</li>
+          <li>زر <b>2nd</b> يستبدل الدوال المثلثية بنظيراتها العكسية.</li>
+          <li>زر <b>fx</b> يخفي أو يظهر لوحة الدوال العلمية.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

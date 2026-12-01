@@ -1,0 +1,35 @@
+# ============================================================
+#  Calc Pro — ملفات لا يجب رفعها إلى المستودع
+# ============================================================
+
+# نظام التشغيل
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# محرّرات وأدوات
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / npm (المشروع لا يحتاج أي حزمة، لكن للأمان)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# أسرار وبيئة
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.json
+
+# مخرجات البناء والتغطية
+dist/
+build/
+coverage/
+*.log
